@@ -33,6 +33,11 @@ class Notepad:
         edit_menu.add_command(label="붙여넣기", command=lambda: self.text.event_generate("<<Paste>>"))
         edit_menu.add_separator()
         edit_menu.add_command(label="전체 선택", command=self.select_all)
+
+        # 추가된 기능
+        edit_menu.add_separator()
+        edit_menu.add_command(label="글자 수", command=self.count_text)
+
         menubar.add_cascade(label="편집", menu=edit_menu)
 
         root.config(menu=menubar)
@@ -85,6 +90,17 @@ class Notepad:
 
     def select_all(self):
         self.text.tag_add("sel", "1.0", tk.END)
+
+    # 추가된 기능
+    def count_text(self):
+        content = self.text.get("1.0", "end-1c")
+        char_count = len(content)
+        line_count = len(content.splitlines())
+
+        messagebox.showinfo(
+            "글자 수",
+            f"글자 수 : {char_count}\n줄 수 : {line_count}"
+        )
 
 # 실행
 root = tk.Tk()
